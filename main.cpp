@@ -116,7 +116,7 @@ int main() {
         } else if (pilihan == 10) {
             string idAtlet;
             cout << "\n--- Hapus Data Atlet ---\n";
-            cout << "ID Atlet yang akan dihapus: ";
+            cout << "Masukan ID Atlet: ";
             cin >> idAtlet;
 
             if (deleteAtletByID(L_Atlet, L_Relasi, rootBST, idAtlet)) {
@@ -128,7 +128,7 @@ int main() {
         } else if (pilihan == 11) {
             string idTurnamen;
             cout << "\n--- Hapus Data Turnamen ---\n";
-            cout << "ID Turnamen yang akan dihapus: ";
+            cout << "Masukan ID Turnamen: ";
             cin >> idTurnamen;
 
             if (deleteTurnamenByID(L_Turnamen, L_Relasi, rootBST, idTurnamen)) {
@@ -179,7 +179,7 @@ int main() {
             cout << "\nProgram selesai. Terima kasih." << endl;
 
         } else {
-            cout << "\nPilihan menu tidak valid. Silakan pilih angka 0 sampai 16." << endl;
+            cout << "\nPilihan menu tidak valid. Silakan pilih angka 0 sampai 13." << endl;
         }
     }
 

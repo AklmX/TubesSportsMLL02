@@ -898,7 +898,6 @@ void showStatistikKlub(List_Atlet L_Atlet, List_Turnamen L_Turnamen, List_Relasi
 void tampilkanMenu() {
     cout << "\n=============================================================\n";
     cout << "       SPORTS CLUB AND TOURNAMENT MANAGEMENT SYSTEM\n";
-    cout << "           Multi Linked-List (MLL-02) & Binary Search Tree\n";
     cout << "=============================================================\n";
     cout << "1.  Tambah Data Atlet Baru (Insert First - Parent)\n";
     cout << "2.  Tambah Data Turnamen Baru (Insert Last - Child)\n";

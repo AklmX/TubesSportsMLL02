@@ -298,10 +298,6 @@ void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_Relasi, string idAtle
    F.S. Menampilkan seluruh atlet peserta pada turnamen dengan idTurnamen. */
 void showAtletByTurnamen(List_Turnamen L_Turnamen, List_Relasi L_Relasi, string idTurnamen);
 
-/* I.S. L_Atlet, L_Turnamen, dan L_Relasi terdefinisi.
-   F.S. Menampilkan ringkasan statistik sports club, atlet paling aktif, dan turnamen teramai. */
-void showStatistikKlub(List_Atlet L_Atlet, List_Turnamen L_Turnamen, List_Relasi L_Relasi);
-
 /* I.S. Sembarang.
    F.S. Menampilkan daftar menu utama aplikasi ke layar. */
 void tampilkanMenu();

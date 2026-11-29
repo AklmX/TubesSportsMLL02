@@ -89,25 +89,9 @@ adrAtlet createElmAtlet(Infotype_Atlet data);
    F.S. Elemen P disisipkan sebagai elemen pertama pada List_Atlet L. */
 void insertFirstAtlet(List_Atlet &L, adrAtlet P);
 
-/* I.S. List L mungkin kosong, P terdefinisi.
-   F.S. Elemen P disisipkan sebagai elemen terakhir pada List_Atlet L. */
-void insertLastAtlet(List_Atlet &L, adrAtlet P);
-
-/* I.S. List L tidak kosong, Prec adalah elemen di dalam L, P terdefinisi.
-   F.S. Elemen P disisipkan tepat setelah elemen Prec pada List_Atlet L. */
-void insertAfterAtlet(List_Atlet &L, adrAtlet Prec, adrAtlet P);
-
 /* I.S. List L mungkin kosong.
    F.S. Elemen pertama L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
 void deleteFirstAtlet(List_Atlet &L, adrAtlet &P);
-
-/* I.S. List L mungkin kosong.
-   F.S. Elemen terakhir L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
-void deleteLastAtlet(List_Atlet &L, adrAtlet &P);
-
-/* I.S. List L tidak kosong, Prec memiliki elemen penerus.
-   F.S. Elemen setelah Prec dihapus dan alamatnya disimpan di P. */
-void deleteAfterAtlet(List_Atlet &L, adrAtlet Prec, adrAtlet &P);
 
 /* I.S. List L dan idAtlet terdefinisi.
    F.S. Mengembalikan alamat elemen atlet jika ditemukan, atau nullptr jika tidak ada. */
@@ -122,28 +106,12 @@ void createListTurnamen(List_Turnamen &L);
 adrTurnamen createElmTurnamen(Infotype_Turnamen data);
 
 /* I.S. List L mungkin kosong, P terdefinisi.
-   F.S. Elemen P disisipkan sebagai elemen pertama pada List_Turnamen L. */
-void insertFirstTurnamen(List_Turnamen &L, adrTurnamen P);
-
-/* I.S. List L mungkin kosong, P terdefinisi.
    F.S. Elemen P disisipkan sebagai elemen terakhir pada List_Turnamen L. */
 void insertLastTurnamen(List_Turnamen &L, adrTurnamen P);
-
-/* I.S. List L tidak kosong, Prec adalah elemen di dalam L, P terdefinisi.
-   F.S. Elemen P disisipkan tepat setelah elemen Prec pada List_Turnamen L. */
-void insertAfterTurnamen(List_Turnamen &L, adrTurnamen Prec, adrTurnamen P);
 
 /* I.S. List L mungkin kosong.
    F.S. Elemen pertama L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
 void deleteFirstTurnamen(List_Turnamen &L, adrTurnamen &P);
-
-/* I.S. List L mungkin kosong.
-   F.S. Elemen terakhir L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
-void deleteLastTurnamen(List_Turnamen &L, adrTurnamen &P);
-
-/* I.S. List L tidak kosong, Prec memiliki elemen penerus.
-   F.S. Elemen setelah Prec dihapus dan alamatnya disimpan di P. */
-void deleteAfterTurnamen(List_Turnamen &L, adrTurnamen Prec, adrTurnamen &P);
 
 /* I.S. List L dan idTurnamen terdefinisi.
    F.S. Mengembalikan alamat elemen turnamen jika ditemukan, atau nullptr jika tidak ada. */
@@ -161,25 +129,9 @@ adrRelasi createElmRelasi(adrAtlet parent, adrTurnamen child, Infotype_Relasi da
    F.S. Elemen P disisipkan sebagai elemen pertama pada List_Relasi L. */
 void insertFirstRelasi(List_Relasi &L, adrRelasi P);
 
-/* I.S. List L mungkin kosong, P terdefinisi.
-   F.S. Elemen P disisipkan sebagai elemen terakhir pada List_Relasi L. */
-void insertLastRelasi(List_Relasi &L, adrRelasi P);
-
-/* I.S. List L tidak kosong, Prec adalah elemen di dalam L, P terdefinisi.
-   F.S. Elemen P disisipkan tepat setelah elemen Prec pada List_Relasi L. */
-void insertAfterRelasi(List_Relasi &L, adrRelasi Prec, adrRelasi P);
-
 /* I.S. List L mungkin kosong.
    F.S. Elemen pertama L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
 void deleteFirstRelasi(List_Relasi &L, adrRelasi &P);
-
-/* I.S. List L mungkin kosong.
-   F.S. Elemen terakhir L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
-void deleteLastRelasi(List_Relasi &L, adrRelasi &P);
-
-/* I.S. List L tidak kosong, Prec memiliki elemen penerus.
-   F.S. Elemen setelah Prec dihapus dan alamatnya disimpan di P. */
-void deleteAfterRelasi(List_Relasi &L, adrRelasi Prec, adrRelasi &P);
 
 /* I.S. List L, idAtlet, dan idTurnamen terdefinisi.
    F.S. Mengembalikan alamat relasi jika pasangan ditemukan, atau nullptr jika tidak ada. */

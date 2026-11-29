@@ -175,9 +175,6 @@ int main() {
                 cout << "Node dengan kombinasi poin dan ID tersebut tidak ditemukan di BST." << endl;
             }
 
-        } else if (pilihan == 16) {
-            showStatistikKlub(L_Atlet, L_Turnamen, L_Relasi);
-
         } else if (pilihan == 0) {
             cout << "\nProgram selesai. Terima kasih." << endl;
 

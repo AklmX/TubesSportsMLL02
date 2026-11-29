@@ -193,17 +193,10 @@ void postOrderBST(BinTree root);
    F.S. Jika ID unik, atlet ditambahkan via Insert First ke L_Atlet dan masuk ke BST (return true). */
 bool tambahAtlet(List_Atlet &L_Atlet, BinTree &rootBST, Infotype_Atlet data);
 
-/* I.S. L_Atlet, rootBST, idPrec, dan data atlet terdefinisi.
-   F.S. Jika ID unik dan idPrec ditemukan, atlet disisipkan setelah idPrec dan masuk ke BST (return true). */
-bool tambahAtletAfter(List_Atlet &L_Atlet, BinTree &rootBST, string idPrec, Infotype_Atlet data);
-
 /* I.S. L_Turnamen dan data turnamen terdefinisi.
    F.S. Jika ID unik, turnamen ditambahkan via Insert Last ke L_Turnamen (return true). */
 bool tambahTurnamen(List_Turnamen &L_Turnamen, Infotype_Turnamen data);
 
-/* I.S. L_Turnamen, idPrec, dan data turnamen terdefinisi.
-   F.S. Jika ID unik dan idPrec ditemukan, turnamen disisipkan setelah idPrec (return true). */
-bool tambahTurnamenAfter(List_Turnamen &L_Turnamen, string idPrec, Infotype_Turnamen data);
 
 /* I.S. Seluruh list, rootBST, idAtlet, idTurnamen, dan infoRel terdefinisi.
    F.S. Mengembalikan kode status: 1 (sukses), -1 (atlet tidak ada), -2 (turnamen tidak ada),

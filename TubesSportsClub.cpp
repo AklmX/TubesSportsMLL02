@@ -773,7 +773,7 @@ void showAllAtletWithTurnamen(List_Atlet L_Atlet, List_Relasi L_Relasi) {
     }
 }
 
-void showTurnamenByAtlet(ListAtlet LAtlet, ListRelasi LRelasi, string idAtlet) {
+void showTurnamenByAtlet(List_Atlet LAtlet, List_Relasi LRelasi, string idAtlet) {
     adrAtlet A = findAtlet(LAtlet, idAtlet);
     if (A == nullptr) {
         cout << "Atlet dengan ID '" << idAtlet << "' tidak ditemukan." << endl;
@@ -781,7 +781,7 @@ void showTurnamenByAtlet(ListAtlet LAtlet, ListRelasi LRelasi, string idAtlet) {
         cout << "\nTurnamen yang diikuti oleh " << A->info.namaAtlet
              << " (" << A->info.idAtlet << "):" << endl;
         cout << "--------------------------------------------------------------------------------\n";
-        adrRelasi R = L_Relasi.first;
+        adrRelasi R = LRelasi.first;
         int nomor = 0;
         while (R != nullptr) {
             if (R->parent == A && R->child != nullptr) {

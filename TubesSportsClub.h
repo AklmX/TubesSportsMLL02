@@ -91,7 +91,7 @@ void insertFirstAtlet(List_Atlet &L, adrAtlet P);
 
 /* I.S. List L mungkin kosong.
    F.S. Elemen pertama L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
-void deleteFirstAtlet(List_Atlet &L, adrAtlet &P);
+void deleteLastAtlet(List_Atlet &L, adrAtlet &P);
 
 /* I.S. List L dan idAtlet terdefinisi.
    F.S. Mengembalikan alamat elemen atlet jika ditemukan, atau nullptr jika tidak ada. */
@@ -131,7 +131,7 @@ void insertFirstRelasi(List_Relasi &L, adrRelasi P);
 
 /* I.S. List L mungkin kosong.
    F.S. Elemen pertama L dihapus dan alamatnya disimpan di P (nullptr jika kosong). */
-void deleteFirstRelasi(List_Relasi &L, adrRelasi &P);
+void deleteLastRelasi(List_Relasi &L, adrRelasi &P);
 
 /* I.S. List L, idAtlet, dan idTurnamen terdefinisi.
    F.S. Mengembalikan alamat relasi jika pasangan ditemukan, atau nullptr jika tidak ada. */

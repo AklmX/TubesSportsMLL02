@@ -14,30 +14,25 @@ string formatKolom(string teks, int lebar) {
     return hasil;
 }
 
-void createListAtlet(List_Atlet &L) {
-    L.first = nullptr;
+// ==================== PRIMITIF LIST ATLET ====================
+
+void createListAtlet(List_Atlet &L_Atlet) {
+    L_Atlet.first = nullptr;
 }
 
-adrAtlet createElmAtlet(Infotype_Atlet data) {
+adrAtlet createElmAtlet(Infotype_Atlet data_atl) {
     adrAtlet P = new Elm_Atlet;
-    P->info = data;
+    P->info = data_atl;
     P->next = nullptr;
     return P;
 }
 
-void insertFirstAtlet(List_Atlet &L, adrAtlet P) {
+void insertLastAtlet(List_Atlet &L_Atlet, adrAtlet P) {
     if (P != nullptr) {
-        P->next = L.first;
-        L.first = P;
-    }
-}
-
-void insertLastAtlet(List_Atlet &L, adrAtlet P) {
-    if (P != nullptr) {
-        if (L.first == nullptr) {
-            L.first = P;
+        if (L_Atlet.first == nullptr) {
+            L_Atlet.first = P;
         } else {
-            adrAtlet Q = L.first;
+            adrAtlet Q = L_Atlet.first;
             while (Q->next != nullptr) {
                 Q = Q->next;
             }
@@ -46,50 +41,8 @@ void insertLastAtlet(List_Atlet &L, adrAtlet P) {
     }
 }
 
-void insertAfterAtlet(List_Atlet &L, adrAtlet Prec, adrAtlet P) {
-    if (L.first != nullptr && Prec != nullptr && P != nullptr) {
-        P->next = Prec->next;
-        Prec->next = P;
-    }
-}
-
-void deleteFirstAtlet(List_Atlet &L, adrAtlet &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        P = L.first;
-        L.first = L.first->next;
-        P->next = nullptr;
-    }
-}
-
-void deleteLastAtlet(List_Atlet &L, adrAtlet &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        if (L.first->next == nullptr) {
-            P = L.first;
-            L.first = nullptr;
-        } else {
-            adrAtlet Q = L.first;
-            while (Q->next->next != nullptr) {
-                Q = Q->next;
-            }
-            P = Q->next;
-            Q->next = nullptr;
-        }
-    }
-}
-
-void deleteAfterAtlet(List_Atlet &L, adrAtlet Prec, adrAtlet &P) {
-    P = nullptr;
-    if (L.first != nullptr && Prec != nullptr && Prec->next != nullptr) {
-        P = Prec->next;
-        Prec->next = P->next;
-        P->next = nullptr;
-    }
-}
-
-adrAtlet findAtlet(List_Atlet L, string idAtlet) {
-    adrAtlet P = L.first;
+adrAtlet findAtlet(List_Atlet L_Atlet, string idAtlet) {
+    adrAtlet P = L_Atlet.first;
     adrAtlet hasil = nullptr;
     bool found = false;
     while (P != nullptr && !found) {
@@ -103,193 +56,73 @@ adrAtlet findAtlet(List_Atlet L, string idAtlet) {
     return hasil;
 }
 
-void createListTurnamen(List_Turnamen &L) {
-    L.first = nullptr;
+// ==================== PRIMITIF LIST TURNAMEN ====================
+
+void createListTurnamen(List_Turnamen &L_turn) {
+    L_turn.first = nullptr;
 }
 
-adrTurnamen createElmTurnamen(Infotype_Turnamen data) {
-    adrTurnamen P = new Elm_Turnamen;
-    P->info = data;
-    P->next = nullptr;
-    return P;
+adrTurnamen createElmTurnamen(Infotype_Turnamen data_tur) {
+    adrTurnamen T = new Elm_Turnamen;
+    T->info = data_tur;
+    T->next = nullptr;
+    return T;
 }
 
-void insertFirstTurnamen(List_Turnamen &L, adrTurnamen P) {
-    if (P != nullptr) {
-        P->next = L.first;
-        L.first = P;
-    }
-}
-
-void insertLastTurnamen(List_Turnamen &L, adrTurnamen P) {
-    if (P != nullptr) {
-        if (L.first == nullptr) {
-            L.first = P;
+void insertLastTurnamen(List_Turnamen &L_turn, adrTurnamen T) {
+    if (T != nullptr) {
+        if (L_turn.first == nullptr) {
+            L_turn.first = T;
         } else {
-            adrTurnamen Q = L.first;
+            adrTurnamen Q = L_turn.first;
             while (Q->next != nullptr) {
                 Q = Q->next;
             }
-            Q->next = P;
+            Q->next = T;
         }
     }
 }
 
-void insertAfterTurnamen(List_Turnamen &L, adrTurnamen Prec, adrTurnamen P) {
-    if (L.first != nullptr && Prec != nullptr && P != nullptr) {
-        P->next = Prec->next;
-        Prec->next = P;
-    }
-}
-
-void deleteFirstTurnamen(List_Turnamen &L, adrTurnamen &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        P = L.first;
-        L.first = L.first->next;
-        P->next = nullptr;
-    }
-}
-
-void deleteLastTurnamen(List_Turnamen &L, adrTurnamen &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        if (L.first->next == nullptr) {
-            P = L.first;
-            L.first = nullptr;
-        } else {
-            adrTurnamen Q = L.first;
-            while (Q->next->next != nullptr) {
-                Q = Q->next;
-            }
-            P = Q->next;
-            Q->next = nullptr;
-        }
-    }
-}
-
-void deleteAfterTurnamen(List_Turnamen &L, adrTurnamen Prec, adrTurnamen &P) {
-    P = nullptr;
-    if (L.first != nullptr && Prec != nullptr && Prec->next != nullptr) {
-        P = Prec->next;
-        Prec->next = P->next;
-        P->next = nullptr;
-    }
-}
-
-adrTurnamen findTurnamen(List_Turnamen L, string idTurnamen) {
-    adrTurnamen P = L.first;
+adrTurnamen findTurnamen(List_Turnamen L_turn, string idTurnamen) {
+    adrTurnamen T = L_turn.first;
     adrTurnamen hasil = nullptr;
     bool found = false;
-    while (P != nullptr && !found) {
-        if (P->info.idTurnamen == idTurnamen) {
-            hasil = P;
+    while (T != nullptr && !found) {
+        if (T->info.idTurnamen == idTurnamen) {
+            hasil = T;
             found = true;
         } else {
-            P = P->next;
+            T = T->next;
         }
     }
     return hasil;
 }
 
-void createListRelasi(List_Relasi &L) {
-    L.first = nullptr;
+// ==================== PRIMITIF LIST RELASI ====================
+
+void createListRelasi(List_Relasi &L_rel) {
+    L_rel.first = nullptr;
 }
 
 adrRelasi createElmRelasi(adrAtlet parent, adrTurnamen child, Infotype_Relasi data) {
-    adrRelasi P = new Elm_Relasi;
-    P->parent = parent;
-    P->child = child;
-    P->info = data;
-    P->next = nullptr;
-    return P;
+    adrRelasi R = new Elm_Relasi;
+    R->parent = parent;
+    R->child = child;
+    R->info = data;
+    R->next = nullptr;
+    return R;
 }
 
-void insertFirstRelasi(List_Relasi &L, adrRelasi P) {
-    if (P != nullptr) {
-        P->next = L.first;
-        L.first = P;
+void insertFirstRelasi(List_Relasi &L_rel, adrRelasi R) {
+    if (R != nullptr) {
+        R->next = L_rel.first;
+        L_rel.first = R;
     }
 }
 
-void insertLastRelasi(List_Relasi &L, adrRelasi P) {
-    if (P != nullptr) {
-        if (L.first == nullptr) {
-            L.first = P;
-        } else {
-            adrRelasi Q = L.first;
-            while (Q->next != nullptr) {
-                Q = Q->next;
-            }
-            Q->next = P;
-        }
-    }
-}
-
-void insertAfterRelasi(List_Relasi &L, adrRelasi Prec, adrRelasi P) {
-    if (L.first != nullptr && Prec != nullptr && P != nullptr) {
-        P->next = Prec->next;
-        Prec->next = P;
-    }
-}
-
-void deleteFirstRelasi(List_Relasi &L, adrRelasi &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        P = L.first;
-        L.first = L.first->next;
-        P->next = nullptr;
-    }
-}
-
-void deleteLastRelasi(List_Relasi &L, adrRelasi &P) {
-    P = nullptr;
-    if (L.first != nullptr) {
-        if (L.first->next == nullptr) {
-            P = L.first;
-            L.first = nullptr;
-        } else {
-            adrRelasi Q = L.first;
-            while (Q->next->next != nullptr) {
-                Q = Q->next;
-            }
-            P = Q->next;
-            Q->next = nullptr;
-        }
-    }
-}
-
-void deleteAfterRelasi(List_Relasi &L, adrRelasi Prec, adrRelasi &P) {
-    P = nullptr;
-    if (L.first != nullptr && Prec != nullptr && Prec->next != nullptr) {
-        P = Prec->next;
-        Prec->next = P->next;
-        P->next = nullptr;
-    }
-}
-
-adrRelasi findRelasi(List_Relasi L, string idAtlet, string idTurnamen) {
-    adrRelasi R = L.first;
-    adrRelasi hasil = nullptr;
-    bool found = false;
-    while (R != nullptr && !found) {
-        if (R->parent != nullptr && R->child != nullptr) {
-            if (R->parent->info.idAtlet == idAtlet && R->child->info.idTurnamen == idTurnamen) {
-                hasil = R;
-                found = true;
-            } else {
-                R = R->next;
-            }
-        } else {
-            R = R->next;
-        }
-    }
-    return hasil;
-}
-
-int countAtletByTurnamen(List_Relasi L, string idTurnamen) {
+int countAtletByTurnamen(List_Relasi L_rel, string idTurnamen) {
     int jumlah = 0;
-    adrRelasi R = L.first;
+    adrRelasi R = L_rel.first;
     while (R != nullptr) {
         if (R->child != nullptr && R->child->info.idTurnamen == idTurnamen) {
             jumlah = jumlah + 1;
@@ -299,9 +132,9 @@ int countAtletByTurnamen(List_Relasi L, string idTurnamen) {
     return jumlah;
 }
 
-int countTurnamenByAtlet(List_Relasi L, string idAtlet) {
+int countTurnamenByAtlet(List_Relasi L_rel, string idAtlet) {
     int jumlah = 0;
-    adrRelasi R = L.first;
+    adrRelasi R = L_rel.first;
     while (R != nullptr) {
         if (R->parent != nullptr && R->parent->info.idAtlet == idAtlet) {
             jumlah = jumlah + 1;
@@ -310,6 +143,111 @@ int countTurnamenByAtlet(List_Relasi L, string idAtlet) {
     }
     return jumlah;
 }
+
+// ==================== FUNGSI DELETE (INTEGRASI MLL & BST) ====================
+
+bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, string idAtlet) {
+    adrAtlet A = findAtlet(L_Atlet, idAtlet);
+    bool ditemukan = (A != nullptr);
+    if (ditemukan) {
+        adrRelasi R = L_rel.first;
+        adrRelasi prev = nullptr;
+        while (R != nullptr) {
+            adrRelasi nextR = R->next;
+            if (R->parent == A) {
+                if (prev == nullptr) {
+                    L_rel.first = nextR;
+                } else {
+                    prev->next = nextR;
+                }
+                delete R;
+            } else {
+                prev = R;
+            }
+            R = nextR;
+        }
+
+        deleteBST(rootBST, A->info.totalPoin, A->info.idAtlet);
+
+        if (L_Atlet.first == A) {
+            L_Atlet.first = A->next;
+        } else {
+            adrAtlet Prec = L_Atlet.first;
+            while (Prec->next != A) {
+                Prec = Prec->next;
+            }
+            Prec->next = A->next;
+        }
+        delete A;
+    }
+    return ditemukan;
+}
+
+bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST, string idTurnamen) {
+    adrTurnamen T = findTurnamen(L_turn, idTurnamen);
+    bool ditemukan = (T != nullptr);
+    if (ditemukan) {
+        adrRelasi R = L_rel.first;
+        adrRelasi prev = nullptr;
+        while (R != nullptr) {
+            adrRelasi nextR = R->next;
+            if (R->child == T) {
+                updatePoinAtletAndBST(rootBST, R->parent, -R->info.poinDidapat);
+                if (prev == nullptr) {
+                    L_rel.first = nextR;
+                } else {
+                    prev->next = nextR;
+                }
+                delete R;
+            } else {
+                prev = R;
+            }
+            R = nextR;
+        }
+
+        if (L_turn.first == T) {
+            L_turn.first = T->next;
+        } else {
+            adrTurnamen Prec = L_turn.first;
+            while (Prec->next != T) {
+                Prec = Prec->next;
+            }
+            Prec->next = T->next;
+        }
+        delete T;
+    }
+    return ditemukan;
+}
+
+bool deleteRelasi(List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen) {
+    adrRelasi P = nullptr;
+    if (L_rel.first != nullptr) {
+        if (L_rel.first->parent->info.idAtlet == idAtlet &&
+            L_rel.first->child->info.idTurnamen == idTurnamen) {
+            P = L_rel.first;
+            L_rel.first = P->next;
+        } else {
+            adrRelasi Prec = L_rel.first;
+            while (Prec->next != nullptr &&
+                   !(Prec->next->parent->info.idAtlet == idAtlet &&
+                     Prec->next->child->info.idTurnamen == idTurnamen)) {
+                Prec = Prec->next;
+            }
+            if (Prec->next != nullptr) {
+                P = Prec->next;
+                Prec->next = P->next;
+            }
+        }
+    }
+
+    bool ditemukan = (P != nullptr);
+    if (ditemukan) {
+        updatePoinAtletAndBST(rootBST, P->parent, -P->info.poinDidapat);
+        delete P;
+    }
+    return ditemukan;
+}
+
 
 // I.S. BST belum diinisialisasi.
 // F.S. Terbentuk BST kosong dengan root bernilai nullptr.

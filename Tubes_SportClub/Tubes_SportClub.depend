@@ -1,0 +1,8 @@
+# depslib dependency file v1.0
+1795947441 source:c:\users\mahsa\documents\github\tubessportsmll02\main.cpp
+	"TubesSportsClub.h"
+
+1795947441 c:\users\mahsa\documents\github\tubessportsmll02\tubessportsclub.h
+	<iostream>
+	<string>
+

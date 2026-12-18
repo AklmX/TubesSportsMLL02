@@ -31,6 +31,10 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="../Tubes SportsClub MLL-02.cbp" />
+		<Unit filename="../TubesSportsClub.cpp" />
+		<Unit filename="../TubesSportsClub.h" />
+		<Unit filename="../main.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

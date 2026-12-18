@@ -11,6 +11,13 @@ int main() {
     createListRelasi(L_Relasi);
     createTree(rootBST);
 
+    createListAtlet(L_Atlet);
+    createListTurnamen(L_Turnamen);
+    createListRelasi(L_Relasi);
+    createTree(rootBST);
+
+    initDataDummy(L_Atlet, L_Turnamen, L_Relasi, rootBST);
+
     int pilihan = -1;
     while (pilihan != 0) {
         tampilkanMenu();

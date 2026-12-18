@@ -98,7 +98,6 @@ int compareBST(Infotype_BST A, Infotype_BST B);
 void insertBST(BinTree &root, adrBST P);
 adrBST findNodeBST(BinTree root, int totalPoin, string idAtlet);
 adrBST findMinBST(BinTree root);
-void deleteBST(BinTree &root, int totalPoin, string idAtlet);
 void updatePoinAtletAndBST(BinTree &root, adrAtlet A, int deltaPoin);
 void inOrderBST(BinTree root);
 void preOrderBST(BinTree root);
@@ -108,6 +107,7 @@ bool tambahAtlet(List_Atlet &L_Atlet, BinTree &rootBST, Infotype_Atlet data);
 bool tambahTurnamen(List_Turnamen &L_turn, Infotype_Turnamen data);
 int tambahRelasi(List_Atlet L_Atlet, List_Turnamen L_turn, List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen, Infotype_Relasi infoRel);
 
+void deleteBST(BinTree &root, int totalPoin, string idAtlet);
 bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, string idAtlet);
 bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST, string idTurnamen);
 bool deleteRelasi(List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen);
@@ -118,5 +118,7 @@ void showAllAtletWithTurnamen(List_Atlet L_Atlet, List_Relasi L_rel);
 void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_rel, string idAtlet);
 void showAtletByTurnamen(List_Turnamen L_turn, List_Relasi L_rel, string idTurnamen);
 void tampilkanMenu();
+
+void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen, List_Relasi &L_Relasi, BinTree &rootBST);
 
 #endif // TUBESSPORTSCLUB_H_INCLUDED

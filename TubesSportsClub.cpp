@@ -852,3 +852,50 @@ void tampilkanMenu() {
     cout << "=============================================================\n";
     cout << "Pilih menu (0-13): ";
 }
+
+void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen, List_Relasi &L_Relasi, BinTree &rootBST) {
+    // 1. Data Dummy Atlet (Parent)
+    Infotype_Atlet a1 = {"A01", "Budi Santoso", "Futsal", 20, 0};
+    Infotype_Atlet a2 = {"A02", "Siti Rahma", "Badminton", 19, 0};
+    Infotype_Atlet a3 = {"A03", "Rizky Pratama", "Basket", 21, 0};
+    Infotype_Atlet a4 = {"A04", "Dewi Lestari", "Renang", 20, 0};
+    Infotype_Atlet a5 = {"A05", "Fajar Nugroho", "Atletik", 22, 0};
+    Infotype_Atlet a6 = {"A06", "Nadia Putri", "Tenis Meja", 18, 0};
+
+    tambahAtlet(L_Atlet, rootBST, a1);
+    tambahAtlet(L_Atlet, rootBST, a2);
+    tambahAtlet(L_Atlet, rootBST, a3);
+    tambahAtlet(L_Atlet, rootBST, a4);
+    tambahAtlet(L_Atlet, rootBST, a5);
+    tambahAtlet(L_Atlet, rootBST, a6);
+
+    // 2. Data Dummy Turnamen (Child)
+    Infotype_Turnamen t1 = {"T01", "Piala Rektor Cup", "Kampus", 4};
+    Infotype_Turnamen t2 = {"T02", "Bandung Open", "Regional", 2};
+    Infotype_Turnamen t3 = {"T03", "PON Nasional", "Nasional", 5};
+    Infotype_Turnamen t4 = {"T04", "ASEAN University Games", "Internasional", 3};
+
+    tambahTurnamen(L_Turnamen, t1);
+    tambahTurnamen(L_Turnamen, t2);
+    tambahTurnamen(L_Turnamen, t3);
+    tambahTurnamen(L_Turnamen, t4);
+
+    // 3. Data Dummy Relasi (Atlet mengikuti Turnamen + Peringkat & Poin)
+    Infotype_Relasi r1 = {1, 100};
+    Infotype_Relasi r2 = {2, 75};
+    Infotype_Relasi r3 = {3, 50};
+    Infotype_Relasi r4 = {1, 120};
+    Infotype_Relasi r5 = {2, 80};
+    Infotype_Relasi r6 = {4, 40};
+    Infotype_Relasi r7 = {1, 150};
+
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A01", "T01", r1); // A01: +100
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A01", "T03", r2); // A01: total 175
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A02", "T02", r4); // A02: +120
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A02", "T04", r3); // A02: total 170
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A03", "T01", r5); // A03: +80
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A03", "T02", r6); // A03: total 120 (T02 jadi penuh 2/2)
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A04", "T03", r7); // A04: total 150
+    tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, "A05", "T01", r4); // A05: total 120 (sama dengan A03 untuk uji tie-breaker BST)
+    // A06 sengaja belum ikut turnamen (totalPoin = 0) untuk uji kasus kosong
+}

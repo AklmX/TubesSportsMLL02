@@ -67,12 +67,11 @@ struct Infotype_BST {
 
 typedef struct Node_BST *adrBST;
 
-struct Node_BST {
-    Infotype_BST info;
-    adrBST left;
-    adrBST right;
+struct Infotype_BST {
+    string idAtlet;
+    string namaAtlet;
+    int totalPoin;
 };
-
 typedef adrBST BinTree;
 
 void createListAtlet(List_Atlet &L_Atlet);
@@ -117,6 +116,7 @@ void showAllTurnamen(List_Turnamen L_turn, List_Relasi L_rel);
 void showAllAtletWithTurnamen(List_Atlet L_Atlet, List_Relasi L_rel);
 void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_rel, string idAtlet);
 void showAtletByTurnamen(List_Turnamen L_turn, List_Relasi L_rel, string idTurnamen);
+void showKlasemen(BinTree rootBST);
 void tampilkanMenu();
 
 void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen, List_Relasi &L_Relasi, BinTree &rootBST);

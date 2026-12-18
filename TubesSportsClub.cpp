@@ -311,10 +311,15 @@ int countTurnamenByAtlet(List_Relasi L, string idAtlet) {
     return jumlah;
 }
 
+// I.S. BST belum diinisialisasi.
+// F.S. Terbentuk BST kosong dengan root bernilai nullptr.
 void createTree(BinTree &root) {
     root = nullptr;
 }
 
+// I.S. Data atlet tersedia.
+// F.S. Mengembalikan alamat node BST baru berisi data atlet
+//      dengan left dan right bernilai nullptr.
 adrBST createNodeBST(Infotype_BST data) {
     adrBST P = new Node_BST;
     P->info = data;
@@ -323,6 +328,9 @@ adrBST createNodeBST(Infotype_BST data) {
     return P;
 }
 
+// I.S. Dua data atlet A dan B tersedia.
+// F.S. Mengembalikan -1 jika kunci A lebih kecil,
+//      1 jika kunci A lebih besar, dan 0 jika keduanya sama.
 int compareBST(Infotype_BST A, Infotype_BST B) {
     int hasil = 0;
     if (A.totalPoin < B.totalPoin) {
@@ -341,29 +349,41 @@ int compareBST(Infotype_BST A, Infotype_BST B) {
     return hasil;
 }
 
+// I.S. BST mungkin kosong. P merupakan node baru atau nullptr.
+// F.S. Node P disisipkan sesuai total poin dan ID atlet.
+//      Node baru dengan kunci duplikat dibebaskan.
 void insertBST(BinTree &root, adrBST P) {
     if (P != nullptr) {
         if (root == nullptr) {
             root = P;
         } else {
             int cmp = compareBST(P->info, root->info);
+
             if (cmp < 0) {
                 insertBST(root->left, P);
             } else if (cmp > 0) {
                 insertBST(root->right, P);
+            } else if (P != root) {
+                delete P;
             }
         }
     }
 }
 
+// I.S. BST mungkin kosong, totalPoin dan idAtlet tersedia.
+// F.S. Mengembalikan alamat node dengan total poin dan ID
+//      yang sesuai atau nullptr jika tidak ditemukan.
 adrBST findNodeBST(BinTree root, int totalPoin, string idAtlet) {
     adrBST hasil = nullptr;
+
     if (root != nullptr) {
         Infotype_BST target;
         target.totalPoin = totalPoin;
         target.idAtlet = idAtlet;
         target.namaAtlet = "";
+
         int cmp = compareBST(target, root->info);
+
         if (cmp == 0) {
             hasil = root;
         } else if (cmp < 0) {
@@ -372,26 +392,38 @@ adrBST findNodeBST(BinTree root, int totalPoin, string idAtlet) {
             hasil = findNodeBST(root->right, totalPoin, idAtlet);
         }
     }
+
     return hasil;
 }
 
+// I.S. BST mungkin kosong.
+// F.S. Mengembalikan alamat node dengan kunci terkecil
+//      atau nullptr jika BST kosong.
 adrBST findMinBST(BinTree root) {
     adrBST curr = root;
+
     if (curr != nullptr) {
         while (curr->left != nullptr) {
             curr = curr->left;
         }
     }
+
     return curr;
 }
 
+// I.S. BST mungkin kosong, totalPoin dan idAtlet tersedia.
+// F.S. Node dengan total poin dan ID yang sesuai dihapus
+//      dan struktur BST tetap memenuhi aturan BST.
+//      Jika node tidak ditemukan, BST tetap.
 void deleteBST(BinTree &root, int totalPoin, string idAtlet) {
     if (root != nullptr) {
         Infotype_BST target;
         target.totalPoin = totalPoin;
         target.idAtlet = idAtlet;
         target.namaAtlet = "";
+
         int cmp = compareBST(target, root->info);
+
         if (cmp < 0) {
             deleteBST(root->left, totalPoin, idAtlet);
         } else if (cmp > 0) {
@@ -411,53 +443,82 @@ void deleteBST(BinTree &root, int totalPoin, string idAtlet) {
             } else {
                 adrBST successor = findMinBST(root->right);
                 root->info = successor->info;
-                deleteBST(root->right, successor->info.totalPoin, successor->info.idAtlet);
+
+                deleteBST(root->right, successor->info.totalPoin,
+                          successor->info.idAtlet);
             }
         }
     }
 }
 
+// I.S. A bernilai nullptr atau menunjuk atlet yang total poinnya
+//      sesuai dengan BST. deltaPoin adalah perubahan poin dan
+//      hasil penjumlahan masih dalam rentang int.
+// F.S. Jika A valid, total poin atlet diperbarui dengan nilai
+//      minimal 0 dan node BST disesuaikan dengan total terbaru.
+//      Jika A bernilai nullptr, BST tetap.
 void updatePoinAtletAndBST(BinTree &root, adrAtlet A, int deltaPoin) {
     if (A != nullptr) {
         deleteBST(root, A->info.totalPoin, A->info.idAtlet);
+
         A->info.totalPoin = A->info.totalPoin + deltaPoin;
+
         if (A->info.totalPoin < 0) {
             A->info.totalPoin = 0;
         }
+
         Infotype_BST dataBaru;
         dataBaru.idAtlet = A->info.idAtlet;
         dataBaru.namaAtlet = A->info.namaAtlet;
         dataBaru.totalPoin = A->info.totalPoin;
+
         adrBST nodeBaru = createNodeBST(dataBaru);
         insertBST(root, nodeBaru);
     }
 }
 
+
+
+// I.S. root menunjuk BST yang mungkin kosong.
+// F.S. Data atlet ditampilkan dalam urutan kiri, akar, kanan.
+//      Struktur dan isi BST tetap.
 void inOrderBST(BinTree root) {
     if (root != nullptr) {
         inOrderBST(root->left);
-        cout << formatKolom(root->info.idAtlet, 8) << "| "
-             << formatKolom(root->info.namaAtlet, 24) << "| "
-             << formatKolom(to_string(root->info.totalPoin), 12) << endl;
+
+        cout << "[" << root->info.idAtlet << " | "
+             << root->info.namaAtlet << " | Poin: "
+             << root->info.totalPoin << "] ";
+
         inOrderBST(root->right);
     }
 }
 
+// I.S. root menunjuk BST yang mungkin kosong.
+// F.S. Data atlet ditampilkan dalam urutan akar, kiri, kanan.
+//      Struktur dan isi BST tetap.
 void preOrderBST(BinTree root) {
     if (root != nullptr) {
-        cout << "[" << root->info.idAtlet << " | " << root->info.namaAtlet
-             << " | Poin: " << root->info.totalPoin << "] ";
+        cout << "[" << root->info.idAtlet << " | "
+             << root->info.namaAtlet << " | Poin: "
+             << root->info.totalPoin << "] ";
+
         preOrderBST(root->left);
         preOrderBST(root->right);
     }
 }
 
+// I.S. root menunjuk BST yang mungkin kosong.
+// F.S. Data atlet ditampilkan dalam urutan kiri, kanan, akar.
+//      Struktur dan isi BST tetap.
 void postOrderBST(BinTree root) {
     if (root != nullptr) {
         postOrderBST(root->left);
         postOrderBST(root->right);
-        cout << "[" << root->info.idAtlet << " | " << root->info.namaAtlet
-             << " | Poin: " << root->info.totalPoin << "] ";
+
+        cout << "[" << root->info.idAtlet << " | "
+             << root->info.namaAtlet << " | Poin: "
+             << root->info.totalPoin << "] ";
     }
 }
 
@@ -690,6 +751,64 @@ void showAllAtlet(List_Atlet L_Atlet) {
         }
     }
     cout << "======================================================================\n";
+}
+
+
+// I.S. BST boleh kosong, terurut berdasarkan total poin lalu ID.
+// F.S. Klasemen tampil dari poin tertinggi, ID terkecil lebih dahulu saat seri. Jika diminta, ketiga traversal tampil. Isi BST tetap.
+void showKlasemen(BinTree rootBST) {
+    cout << "\n--- KLASEMEN POIN ATLET ---\n";
+    if (rootBST == nullptr) {
+        cout << "Belum ada data atlet.\n";
+        return;
+    }
+
+    int peringkat = 1;
+    adrBST batas = rootBST;
+    while (batas->right != nullptr) {
+        batas = batas->right;
+    }
+
+    while (batas != nullptr) {
+        adrBST terakhir = nullptr;
+        poinBawah = nullptr;
+
+        while (terakhir != batas) {
+            adrBST P = rootBST;
+            calon = nullptr;
+
+            while (P != nullptr) {
+                if (P->info.totalPoin < batas->info.totalPoin ||
+                    (terakhir != nullptr && compareBST(P->info, terakhir->info) <= 0)) {
+                    if (terakhir == nullptr) {
+                        poinBawah = P;
+                    }
+                    P = P->right;
+                } else {
+                    calon = P;
+                    P = P->left;
+                }
+            }
+
+            cout << peringkat++ << ". " << calon->info.idAtlet
+                 << " | " << calon->info.namaAtlet
+                 << " | " << calon->info.totalPoin << " poin\n";
+
+            terakhir = calon;
+        }
+        batas = poinBawah;
+    }
+
+    char detail = 'n';
+    cout << "\nTampilkan laporan teknis (y/n)? ";
+    cin >> detail;
+
+    if (detail == 'y' || detail == 'Y') {
+        cout << "\nPre-order  : "; preOrderBST(rootBST);
+        cout << "\nIn-order   : "; inOrderBST(rootBST);
+        cout << "\nPost-order : "; postOrderBST(rootBST);
+        cout << endl;
+    }
 }
 
 // 8. showAllTurnamen

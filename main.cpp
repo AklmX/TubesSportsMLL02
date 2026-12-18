@@ -145,24 +145,7 @@ int main() {
             }
 
         } else if (pilihan == 12) {
-            cout << "\n=============================================================\n";
-            cout << "         KLASEMEN POIN ATLET (IN-ORDER BST TRAVERSAL)\n";
-            cout << "=============================================================\n";
-            if (rootBST == nullptr) {
-                cout << "BST masih kosong." << endl;
-            } else {
-                cout << formatKolom("ID", 8) << "| "
-                     << formatKolom("Nama Atlet", 24) << "| "
-                     << formatKolom("Total Poin", 12) << endl;
-                cout << "-------------------------------------------------------------\n";
-                inOrderBST(rootBST);
-                cout << "-------------------------------------------------------------\n";
-                cout << "Pre-Order  : ";
-                preOrderBST(rootBST);
-                cout << "\nPost-Order : ";
-                postOrderBST(rootBST);
-                cout << endl;
-            }
+             showKlasemen(rootBST);
 
         } else if (pilihan == 13) {
             int cariPoin;

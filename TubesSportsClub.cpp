@@ -14,8 +14,6 @@ string formatKolom(string teks, int lebar) {
     return hasil;
 }
 
-// ==================== PRIMITIF LIST ATLET ====================
-
 void createListAtlet(List_Atlet &L_Atlet) {
     L_Atlet.first = nullptr;
 }
@@ -56,8 +54,6 @@ adrAtlet findAtlet(List_Atlet L_Atlet, string idAtlet) {
     return hasil;
 }
 
-// ==================== PRIMITIF LIST TURNAMEN ====================
-
 void createListTurnamen(List_Turnamen &L_turn) {
     L_turn.first = nullptr;
 }
@@ -97,8 +93,6 @@ adrTurnamen findTurnamen(List_Turnamen L_turn, string idTurnamen) {
     }
     return hasil;
 }
-
-// ==================== PRIMITIF LIST RELASI ====================
 
 void createListRelasi(List_Relasi &L_rel) {
     L_rel.first = nullptr;
@@ -143,8 +137,6 @@ int countTurnamenByAtlet(List_Relasi L_rel, string idAtlet) {
     }
     return jumlah;
 }
-
-// ==================== FUNGSI DELETE (INTEGRASI MLL & BST) ====================
 
 bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, string idAtlet) {
     adrAtlet A = findAtlet(L_Atlet, idAtlet);

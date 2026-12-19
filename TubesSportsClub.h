@@ -10,7 +10,7 @@ struct Infotype_Atlet {
     string idAtlet;
     string namaAtlet;
     string cabangOlahraga;
-    int poin;
+    int umur;
     int totalPoin;
 };
 
@@ -25,11 +25,17 @@ struct List_Atlet {
     adrAtlet first;
 };
 
+struct HasilTurnamen {
+    adrAtlet atlet;
+    int poinDidapat;
+};
+
 struct Infotype_Turnamen {
     string idTurnamen;
     string namaTurnamen;
     string tingkat;
     int kuota;
+    HasilTurnamen *hasil;
 };
 
 typedef struct Elm_Turnamen *adrTurnamen;
@@ -43,16 +49,12 @@ struct List_Turnamen {
     adrTurnamen first;
 };
 
-struct Infotype_Relasi {
-    int peringkat;
-    int poinDidapat;
-};
-
 typedef struct Elm_Relasi *adrRelasi;
 
 struct Elm_Relasi {
     adrAtlet parent;
     adrTurnamen child;
+    adrRelasi next;
 };
 
 struct List_Relasi {
@@ -62,16 +64,17 @@ struct List_Relasi {
 struct Infotype_BST {
     string idAtlet;
     string namaAtlet;
-    int umur;
+    int totalPoin;
 };
 
 typedef struct Node_BST *adrBST;
 
-struct Infotype_BST {
-    string idAtlet;
-    string namaAtlet;
-    int totalPoin;
+struct Node_BST {
+    Infotype_BST info;
+    adrBST left;
+    adrBST right;
 };
+
 typedef adrBST BinTree;
 
 void createListAtlet(List_Atlet &L_Atlet);
@@ -88,8 +91,8 @@ void createListRelasi(List_Relasi &L_rel);
 adrRelasi createElmRelasi(adrAtlet parent, adrTurnamen child);
 void insertFirstRelasi(List_Relasi &L, adrRelasi rel);
 adrRelasi findRelasi(List_Relasi L_rel, string idAtlet, string idTurnamen);
-countAtletByTurnamen(List_Relasi L_rel, string idTurnamen);
-countTurnamenByAtlet(List_Relasi L_rel, string idAtlet);
+int countAtletByTurnamen(List_Relasi L_rel, string idTurnamen);
+int countTurnamenByAtlet(List_Relasi L_rel, string idAtlet);
 
 void createTree(BinTree &root);
 adrBST createNodeBST(Infotype_BST data);
@@ -104,7 +107,7 @@ void postOrderBST(BinTree root);
 
 bool tambahAtlet(List_Atlet &L_Atlet, BinTree &rootBST, Infotype_Atlet data);
 bool tambahTurnamen(List_Turnamen &L_turn, Infotype_Turnamen data);
-int tambahRelasi(List_Atlet L_Atlet, List_Turnamen L_turn, List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen, Infotype_Relasi infoRel);
+int tambahRelasi(List_Atlet L_Atlet, List_Turnamen L_turn, List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen, int poinDidapat);
 
 void deleteBST(BinTree &root, int totalPoin, string idAtlet);
 bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, string idAtlet);
@@ -117,7 +120,7 @@ void showAllAtletWithTurnamen(List_Atlet L_Atlet, List_Relasi L_rel);
 void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_rel, string idAtlet);
 void showAtletByTurnamen(List_Turnamen L_turn, List_Relasi L_rel, string idTurnamen);
 void showKlasemen(BinTree rootBST);
-void tampilkanMenu();
+void tampilkanMenu(string judul);
 
 void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen, List_Relasi &L_Relasi, BinTree &rootBST);
 

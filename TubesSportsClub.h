@@ -80,7 +80,7 @@ typedef adrBST BinTree;
 void createListAtlet(List_Atlet &L_Atlet);
 adrAtlet createElmAtlet(Infotype_Atlet data_atl);
 void insertLastAtlet(List_Atlet &L_Atlet, adrAtlet P);
-adrAtlet findAtlet(List_Atlet L_Atlet, adrAtlet P);
+adrAtlet findAtlet(List_Atlet L_Atlet, string idAtlet);
 
 void createListTurnamen(List_Turnamen &L_turn);
 adrTurnamen createElmTurnamen(Infotype_Turnamen data_tur);

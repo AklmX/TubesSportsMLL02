@@ -1,19 +1,5 @@
 #include "TubesSportsClub.h"
 
-string formatKolom(string teks, int lebar) {
-    string hasil = teks;
-    int panjang = hasil.length();
-    if (panjang >= lebar) {
-        hasil = hasil + " ";
-    } else {
-        while (panjang < lebar) {
-            hasil = hasil + " ";
-            panjang = panjang + 1;
-        }
-    }
-    return hasil;
-}
-
 // I.S. L_Atlet belum diinisialisasi.
 // F.S. Terbentuk list atlet kosong dengan first bernilai nullptr.
 void createListAtlet(List_Atlet &L_Atlet) {
@@ -63,8 +49,8 @@ void createListTurnamen(List_Turnamen &L_turn) {
 }
 
 // I.S. Data turnamen baru tersedia dan belum memiliki peserta.
-// F.S. Mengembalikan alamat turnamen baru dengan hasil dan next
-//      bernilai nullptr.
+// F.S. Mengembalikan alamat elemen turnamen baru dengan
+//      hasil dan next bernilai nullptr.
 adrTurnamen createElmTurnamen(Infotype_Turnamen data_tur) {
     adrTurnamen T = new Elm_Turnamen;
     T->info = data_tur;
@@ -72,7 +58,6 @@ adrTurnamen createElmTurnamen(Infotype_Turnamen data_tur) {
     T->next = nullptr;
     return T;
 }
-
 // I.S. List turnamen mungkin kosong. T merupakan elemen baru atau nullptr.
 // F.S. Jika T tersedia, T menjadi elemen terakhir pada list turnamen.
 void insertLastTurnamen(List_Turnamen &L_turn, adrTurnamen T) {
@@ -109,11 +94,10 @@ void createListRelasi(List_Relasi &L_rel) {
 // I.S. parent menunjuk atlet dan child menunjuk turnamen yang terdaftar.
 // F.S. Mengembalikan alamat elemen relasi baru yang menghubungkan
 //      parent dan child dengan next bernilai nullptr.
-adrRelasi createElmRelasi(adrAtlet parent, adrTurnamen child, Infotype_Relasi data) {
+adrRelasi createElmRelasi(adrAtlet parent, adrTurnamen child) {
     adrRelasi R = new Elm_Relasi;
     R->parent = parent;
     R->child = child;
-    R->info = data;
     R->next = nullptr;
     return R;
 }
@@ -145,7 +129,7 @@ int countAtletByTurnamen(List_Relasi L_rel, string idTurnamen) {
     adrRelasi R = L_rel.first;
     while (R != nullptr) {
         if (R->child != nullptr && R->child->info.idTurnamen == idTurnamen) {
-            jumlah = jumlah + 1;
+            jumlah++;
         }
         R = R->next;
     }
@@ -159,7 +143,7 @@ int countTurnamenByAtlet(List_Relasi L_rel, string idAtlet) {
     adrRelasi R = L_rel.first;
     while (R != nullptr) {
         if (R->parent != nullptr && R->parent->info.idAtlet == idAtlet) {
-            jumlah = jumlah + 1;
+            jumlah++;
         }
         R = R->next;
     }
@@ -188,17 +172,15 @@ adrBST createNodeBST(Infotype_BST data) {
 //      1 jika kunci A lebih besar, dan 0 jika keduanya sama.
 int compareBST(Infotype_BST A, Infotype_BST B) {
     int hasil = 0;
-
     if (A.totalPoin < B.totalPoin) {
         hasil = -1;
     } else if (A.totalPoin > B.totalPoin) {
         hasil = 1;
-    } else if (A.idAtlet < B.idAtlet) {
-        hasil = -1;
     } else if (A.idAtlet > B.idAtlet) {
+        hasil = -1;
+    } else if (A.idAtlet < B.idAtlet) {
         hasil = 1;
     }
-
     return hasil;
 }
 
@@ -224,30 +206,21 @@ void insertBST(BinTree &root, adrBST P) {
 }
 
 // I.S. BST mungkin kosong, totalPoin dan idAtlet tersedia.
-// F.S. Mengembalikan alamat node dengan total poin dan ID
-//      yang sesuai atau nullptr jika tidak ditemukan.
+// F.S. Mengembalikan node yang sesuai atau nullptr jika tidak ditemukan.
 adrBST findNodeBST(BinTree root, int totalPoin, string idAtlet) {
     Infotype_BST target = {idAtlet, "", totalPoin};
-    bool ditemukan = false;
-
-    while (root != nullptr && !ditemukan) {
-        int cmp = compareBST(target, root->info);
-
-        if (cmp < 0) {
+    while (root != nullptr && (root->info.totalPoin != totalPoin || root->info.idAtlet != idAtlet)) {
+        if (compareBST(target, root->info) < 0) {
             root = root->left;
-        } else if (cmp > 0) {
-            root = root->right;
         } else {
-            ditemukan = true;
+            root = root->right;
         }
     }
-
     return root;
 }
 
 // I.S. BST mungkin kosong.
-// F.S. Mengembalikan alamat node dengan kunci terkecil
-//      atau nullptr jika BST kosong.
+// F.S. Mengembalikan alamat node dengan kunci terkecil atau nullptr jika BST kosong.
 adrBST findMinBST(BinTree root) {
      while (root != nullptr && root->left != nullptr) {
         root = root->left;
@@ -256,45 +229,12 @@ adrBST findMinBST(BinTree root) {
     return root;
 }
 
-// I.S. BST mungkin kosong, totalPoin dan idAtlet tersedia.
-// F.S. Node dengan total poin dan ID yang sesuai dihapus
-//      dan struktur BST tetap memenuhi aturan BST.
-//      Jika node tidak ditemukan, BST tetap.
-void deleteBST(BinTree &root, int totalPoin, string idAtlet) {
-    if (root != nullptr) {
-        Infotype_BST target = {idAtlet, "", totalPoin};
-        int cmp = compareBST(target, root->info);
-
-        if (cmp < 0) {
-            deleteBST(root->left, totalPoin, idAtlet);
-        } else if (cmp > 0) {
-            deleteBST(root->right, totalPoin, idAtlet);
-        } else if (root->left != nullptr && root->right != nullptr) {
-            adrBST successor = findMinBST(root->right);
-            root->info = successor->info;
-            deleteBST(root->right, root->info.totalPoin, root->info.idAtlet);
-        } else {
-            adrBST hapus = root;
-
-            if (root->left != nullptr) {
-                root = root->left;
-            } else {
-                root = root->right;
-            }
-
-            delete hapus;
-        }
-    }
-}
-
-// I.S. A bernilai nullptr atau menunjuk atlet yang total poinnya sesuai dengan BST. deltaPoin adalah perubahan poin dan
-//      hasil penjumlahan masih dalam rentang int.
-// F.S. Jika A valid, total poin atlet diperbarui dengan nilai
-//      minimal 0 dan node BST disesuaikan dengan total terbaru. Jika A bernilai nullptr, BST tetap.
+// I.S. Poin atlet sesuai dengan BST. Perubahan poin tersedia.
+// F.S. Total poin dan BST diperbarui bersama. Total terendah nol. Jika A kosong atau total melebihi batas int, data tetap.
 void updatePoinAtletAndBST(BinTree &root, adrAtlet A, int deltaPoin) {
-    if (A != nullptr) {
+    const int maksPoin = 2147483647;
+    if (A != nullptr && deltaPoin <= maksPoin - A->info.totalPoin) {
         int totalBaru = A->info.totalPoin + deltaPoin;
-
         if (totalBaru < 0) {
             totalBaru = 0;
         }
@@ -304,11 +244,11 @@ void updatePoinAtletAndBST(BinTree &root, adrAtlet A, int deltaPoin) {
             A->info.totalPoin = totalBaru;
 
             Infotype_BST data = {A->info.idAtlet, A->info.namaAtlet, totalBaru};
-            insertBST(root, createNodeBST(data));
+            adrBST P = createNodeBST(data);
+            insertBST(root, P);
         }
     }
 }
-
 
 
 // I.S. root menunjuk BST yang mungkin kosong.
@@ -354,94 +294,123 @@ void postOrderBST(BinTree root) {
 // F.S. Jika ID belum terdaftar, atlet ditambahkan di akhir list dan
 //      ke BST dengan total poin nol. Mengembalikan true jika berhasil.
 bool tambahAtlet(List_Atlet &L_Atlet, BinTree &rootBST, Infotype_Atlet data) {
-    bool sukses = false;
+    bool sukses = data.totalPoin >= 0 && findAtlet(L_Atlet, data.idAtlet) == nullptr;
+    if (sukses) {
+        adrAtlet A = createElmAtlet(data);
+        insertLastAtlet(L_Atlet, A);
 
-    if (findAtlet(L_Atlet, data.idAtlet) == nullptr) {
-        data.totalPoin = 0;
-        insertLastAtlet(L_Atlet, createElmAtlet(data));
-
-        Infotype_BST dataBST = {data.idAtlet, data.namaAtlet, 0};
-        insertBST(rootBST, createNodeBST(dataBST));
-        sukses = true;
+        Infotype_BST dataBST = {data.idAtlet, data.namaAtlet, data.totalPoin};
+        adrBST P = createNodeBST(dataBST);
+        insertBST(rootBST, P);
     }
-
     return sukses;
 }
+
 // I.S. List turnamen mungkin kosong. Data turnamen baru tersedia.
 // F.S. Jika ID belum terdaftar dan kuota positif, turnamen ditambahkan
 //      di akhir list tanpa peserta. Mengembalikan true jika berhasil.
 bool tambahTurnamen(List_Turnamen &L_turn, Infotype_Turnamen data) {
-    bool sukses = false;
-    if (data.kuota > 0 && findTurnamen(L_turn, data.idTurnamen) == nullptr) {
+    bool sukses = data.kuota > 0 && findTurnamen(L_turn, data.idTurnamen) == nullptr;
+    if (sukses) {
+        adrTurnamen T = createElmTurnamen(data);
         insertLastTurnamen(L_turn, T);
-        sukses = true;
     }
     return sukses;
 }
 
-// I.S. Data atlet, turnamen, relasi dan BST konsisten. ID atlet, ID turnamen dan poin yang diperoleh tersedia.
-// F.S. Jika berhasil, relasi ditambahkan di awal list, hasil turnamen
-//      diurutkan berdasarkan poin dan ID, lalu total poin dan BST diperbarui. Mengembalikan 1 jika berhasil, -1 jika atlet tidak ditemukan, -4 jika kuota penuh, atau -5 jika poin tidak valid.
-int tambahRelasi(List_Atlet L_Atlet, List_Turnamen L_turn, List_Relasi &L_rel,
-                 BinTree &rootBST, string idAtlet, string idTurnamen, Infotype_Relasi infoRel) {
-    int status = 1;
+// I.S. Ketiga list dan BST konsisten. ID atlet, ID turnamen dan poin tersedia.
+// F.S. Jika berhasil, relasi ditambah di depan, hasil turnamen terurut,
+//      total poin dan BST diperbarui. Nilai kembali 1 jika berhasil,
+//      -1 atlet tidak ada, -2 turnamen tidak ada, -3 sudah terdaftar,
+//      -4 kuota penuh, -5 poin negatif atau total melebihi batas int.
+int tambahRelasi(List_Atlet L_Atlet, List_Turnamen L_turn, List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen, int poinDidapat) {
     adrAtlet A = findAtlet(L_Atlet, idAtlet);
     adrTurnamen T = findTurnamen(L_turn, idTurnamen);
+    const int maksPoin = 2147483647;
+    int jumlah = countAtletByTurnamen(L_rel, idTurnamen);
+    int status = 1;
 
     if (A == nullptr) {
-        status = -1; // ID Atlet tidak ditemukan
+        status = -1;
     } else if (T == nullptr) {
-        status = -2; // ID Turnamen tidak ditemukan
+        status = -2;
     } else if (findRelasi(L_rel, idAtlet, idTurnamen) != nullptr) {
-        status = -3; // Atlet sudah terdaftar di turnamen tersebut
+        status = -3;
+    } else if (jumlah >= T->info.kuota) {
+        status = -4;
+    } else if (poinDidapat < 0 || poinDidapat > maksPoin - A->info.totalPoin) {
+        status = -5;
     } else {
-        int terisi = countAtletByTurnamen(L_rel, idTurnamen);
-        if (terisi >= T->info.kuota) {
-            status = -4; // Kuota turnamen penuh
-        } else {
-            adrRelasi R = createElmRelasi(A, T, infoRel);
-            insertFirstRelasi(L_rel, R);
-            updatePoinAtletAndBST(rootBST, A, infoRel.poinDidapat);
-            status = 1;
+        if (T->info.hasil == nullptr) {
+            T->info.hasil = new HasilTurnamen[T->info.kuota]();
         }
+
+        HasilTurnamen *hasil = T->info.hasil;
+        int i = jumlah;
+        while (i > 0 && (poinDidapat > hasil[i - 1].poinDidapat ||
+               (poinDidapat == hasil[i - 1].poinDidapat &&
+                idAtlet < hasil[i - 1].atlet->info.idAtlet))) {
+            hasil[i] = hasil[i - 1];
+            i--;
+        }
+        hasil[i].atlet = A;
+        hasil[i].poinDidapat = poinDidapat;
+
+        adrRelasi R = createElmRelasi(A, T);
+        insertFirstRelasi(L_rel, R);
+        updatePoinAtletAndBST(rootBST, A, poinDidapat);
     }
     return status;
 }
 
-// ------------------------- HAPUS DATA (3 FUNGSI) -------------------------
+// I.S. BST mungkin kosong, totalPoin dan idAtlet tersedia.
+// F.S. Node dengan total poin dan ID yang sesuai dihapus
+//      dan struktur BST tetap memenuhi aturan BST.
+//      Jika node tidak ditemukan, BST tetap.
+void deleteBST(BinTree &root, int totalPoin, string idAtlet) {
+    if (root != nullptr) {
+        Infotype_BST target = {idAtlet, "", totalPoin};
+        int cmp = compareBST(target, root->info);
+
+        if (cmp < 0) {
+            deleteBST(root->left, totalPoin, idAtlet);
+        } else if (cmp > 0) {
+            deleteBST(root->right, totalPoin, idAtlet);
+        } else if (root->left != nullptr && root->right != nullptr) {
+            adrBST successor = findMinBST(root->right);
+            root->info = successor->info;
+            deleteBST(root->right, root->info.totalPoin, root->info.idAtlet);
+        } else {
+            adrBST hapus = root;
+
+            if (root->left != nullptr) {
+                root = root->left;
+            } else {
+                root = root->right;
+            }
+
+            delete hapus;
+        }
+    }
+}
 
 // I.S. List atlet, relasi, hasil turnamen dan BST konsisten. ID atlet yang akan dihapus tersedia.
 // F.S. Jika atlet ditemukan, semua keikutsertaannya, node BST dan elemen atlet dihapus. Mengembalikan true jika berhasil.
 bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, string idAtlet) {
+    adrAtlet A = L_Atlet.first;
+    adrAtlet prevA = nullptr;
+    while (A != nullptr && A->info.idAtlet != idAtlet) {
+        prevA = A;
+        A = A->next;
+    }
+
+    bool ditemukan = (A != nullptr);
     if (ditemukan) {
         adrRelasi R = L_rel.first;
-        adrRelasi prev = nullptr;
         while (R != nullptr) {
             adrRelasi berikut = R->next;
             if (R->parent == A) {
-                adrTurnamen T = R->child;
-                HasilTurnamen *hasil = T->info.hasil;
-                int sisa = 0;
-                for (int i = 0; hasil != nullptr && i < T->info.kuota && hasil[i].atlet != nullptr; i++) {
-                    if (hasil[i].atlet != A) {
-                        hasil[sisa] = hasil[i];
-                        sisa++;
-                    }
-                }
-                if (sisa == 0) {
-                    delete[] hasil;
-                    T->info.hasil = nullptr;
-                } else if (sisa < T->info.kuota) {
-                    hasil[sisa] = {nullptr, 0};
-                }
-                if (prev == nullptr) {
-                    L_rel.first = berikut;
-                } else {
-                    prev->next = berikut;
-                }
-                delete R;
-            } else {
-                prev = R;
+                deleteRelasi(L_rel, rootBST, idAtlet, R->child->info.idTurnamen);
             }
             R = berikut;
         }
@@ -458,8 +427,8 @@ bool deleteAtlet(List_Atlet &L_Atlet, List_Relasi &L_rel, BinTree &rootBST, stri
 }
 
 // I.S. List turnamen, relasi, hasil turnamen dan BST konsisten.ID turnamen yang akan dihapus tersedia.
-// F.S. Jika turnamen ditemukan, semua relasinya dihapus, poin peserta
-//      dan BST diperbarui, lalu hasil dan elemen turnamen dibebaskan. Mengembalikan true jika berhasil.
+// F.S. Jika ID ditemukan, turnamen beserta hasil dan relasinya dihapus.
+//      Poin peserta dan BST diperbarui. Mengembalikan true jika berhasil.
 bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST, string idTurnamen) {
     adrTurnamen T = L_turn.first;
     adrTurnamen prevT = nullptr;
@@ -471,9 +440,12 @@ bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST,
     bool ditemukan = (T != nullptr);
     if (ditemukan) {
         HasilTurnamen *hasil = T->info.hasil;
-        for (int i = 0; hasil != nullptr && i < T->info.kuota && hasil[i].atlet != nullptr; i++) {
+        int i = 0;
+        while (hasil != nullptr && i < T->info.kuota && hasil[i].atlet != nullptr) {
             updatePoinAtletAndBST(rootBST, hasil[i].atlet, -hasil[i].poinDidapat);
+            i++;
         }
+
         adrRelasi R = L_rel.first;
         adrRelasi prev = nullptr;
         while (R != nullptr) {
@@ -496,7 +468,7 @@ bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST,
         } else {
             prevT->next = T->next;
         }
-        delete[] hasil;
+        delete[] T->info.hasil;
         delete T;
     }
     return ditemukan;
@@ -506,17 +478,20 @@ bool deleteTurnamen(List_Turnamen &L_turn, List_Relasi &L_rel, BinTree &rootBST,
 // F.S. Jika ditemukan, relasi dan hasil peserta dihapus, urutan peserta
 //      dirapatkan, lalu total poin atlet dan BST diperbarui. Mengembalikan true jika berhasil atau false jika tidak ditemukan.
 bool deleteRelasi(List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string idTurnamen) {
-    while (R != nullptr && (R->parent->info.idAtlet != idAtlet || R->child->info.idTurnamen != idTurnamen)) {
+    adrRelasi R = L_rel.first;
+    adrRelasi prev = nullptr;
+    while (R != nullptr && (R->parent->info.idAtlet != idAtlet ||
+                            R->child->info.idTurnamen != idTurnamen)) {
         prev = R;
         R = R->next;
     }
 
+    bool sukses = false;
     if (R != nullptr && R->child->info.hasil != nullptr) {
         adrTurnamen T = R->child;
         HasilTurnamen *hasil = T->info.hasil;
         int i = 0;
-        while (i < T->info.kuota && hasil[i].atlet != nullptr &&
-               hasil[i].atlet != R->parent) {
+        while (i < T->info.kuota && hasil[i].atlet != nullptr && hasil[i].atlet != R->parent) {
             i++;
         }
         if (i < T->info.kuota && hasil[i].atlet == R->parent) {
@@ -530,6 +505,7 @@ bool deleteRelasi(List_Relasi &L_rel, BinTree &rootBST, string idAtlet, string i
                 delete[] hasil;
                 T->info.hasil = nullptr;
             }
+
             if (prev == nullptr) {
                 L_rel.first = R->next;
             } else {
@@ -573,15 +549,12 @@ void showAllTurnamen(List_Turnamen L_turn, List_Relasi L_rel) {
     }
     int nomor = 1;
     for (adrTurnamen T = L_turn.first; T != nullptr; T = T->next) {
-        int terisi = 0;
-        HasilTurnamen *hasil = T->info.hasil;
-        while (L_rel.first != nullptr && hasil != nullptr && terisi < T->info.kuota && hasil[terisi].atlet != nullptr) {
-            terisi++;
-        }
-        cout << nomor++ << ". [" << T->info.idTurnamen << "] " << T->info.namaTurnamen
+        int terisi = countAtletByTurnamen(L_rel, T->info.idTurnamen);
+        cout << nomor << ". [" << T->info.idTurnamen << "] " << T->info.namaTurnamen
              << " | Tingkat: " << T->info.tingkat
              << " | Peserta: " << terisi << "/" << T->info.kuota
              << " | Sisa Kuota: " << T->info.kuota - terisi << '\n';
+        nomor++;
     }
     cout << "======================================================================\n";
 }
@@ -596,6 +569,7 @@ void showAllAtletWithTurnamen(List_Atlet L_Atlet, List_Relasi L_rel) {
     }
     while (L_Atlet.first != nullptr) {
         showTurnamenByAtlet(L_Atlet, L_rel, L_Atlet.first->info.idAtlet);
+        cout << "----------------------------------------------------------------------\n";
         L_Atlet.first = L_Atlet.first->next;
     }
 }
@@ -609,29 +583,30 @@ void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_rel, string idAtlet) 
     } else {
         cout << "\n[" << A->info.idAtlet << "] " << A->info.namaAtlet
              << " | Cabang: " << A->info.cabangOlahraga
-             << " | Total Poin: " << A->info.totalPoin << endl;
+             << " | Total Poin: " << A->info.totalPoin << '\n';
 
-        if (countTurnamenByAtlet(L_rel, idAtlet) == 0) {
-            cout << "Belum mengikuti turnamen." << endl;
-        } else {
-            adrRelasi R = L_rel.first;
-            while (R != nullptr) {
-                if (R->parent == A) {
-                    adrTurnamen T = R->child;
-                    int jumlah = countAtletByTurnamen(L_rel, T->info.idTurnamen);
-                    int i = 0;
-                    while (i < jumlah && T->info.hasil[i].atlet != A) {
-                        i++;
-                    }
-                    if (i < jumlah) {
-                        cout << "   [" << T->info.idTurnamen << "] " << T->info.namaTurnamen
-                             << " | Tingkat: " << T->info.tingkat
-                             << " | Peringkat: " << i + 1
-                             << " | Poin: " << T->info.hasil[i].poinDidapat << endl;
-                    }
+        int nomor = 0;
+        adrRelasi R = L_rel.first;
+        while (R != nullptr) {
+            adrTurnamen T = R->child;
+            if (R->parent == A && T != nullptr && T->info.hasil != nullptr) {
+                HasilTurnamen *hasil = T->info.hasil;
+                int i = 0;
+                while (i < T->info.kuota && hasil[i].atlet != nullptr && hasil[i].atlet != A) {
+                    i++;
                 }
-                R = R->next;
+                if (i < T->info.kuota && hasil[i].atlet == A) {
+                    nomor++;
+                    cout << "   " << nomor << ". [" << T->info.idTurnamen << "] "
+                         << T->info.namaTurnamen << " | Tingkat: " << T->info.tingkat
+                         << " | Peringkat: " << i + 1
+                         << " | Poin: " << hasil[i].poinDidapat << '\n';
+                }
             }
+            R = R->next;
+        }
+        if (nomor == 0) {
+            cout << "Belum mengikuti turnamen.\n";
         }
     }
 }
@@ -642,24 +617,42 @@ void showTurnamenByAtlet(List_Atlet L_Atlet, List_Relasi L_rel, string idAtlet) 
 void showAtletByTurnamen(List_Turnamen L_turn, List_Relasi L_rel, string idTurnamen) {
     adrTurnamen T = findTurnamen(L_turn, idTurnamen);
     if (T == nullptr) {
-        cout << "Turnamen dengan ID '" << idTurnamen << "' tidak ditemukan." << endl;
+        cout << "Turnamen dengan ID '" << idTurnamen << "' tidak ditemukan.\n";
     } else {
         int jumlah = countAtletByTurnamen(L_rel, idTurnamen);
         cout << "\nDaftar peserta turnamen: " << T->info.namaTurnamen
              << " (" << T->info.idTurnamen << ")"
-             << " | Peserta: " << jumlah << "/" << T->info.kuota << endl;
+             << " | Peserta: " << jumlah << "/" << T->info.kuota << '\n';
 
         if (jumlah == 0) {
-            cout << "Belum ada atlet yang mendaftar pada turnamen ini." << endl;
-        } else {
-            for (int i = 0; i < jumlah; i++) {
-                adrAtlet A = T->info.hasil[i].atlet;
-                cout << "Peringkat: " << i + 1
-                     << " | [" << A->info.idAtlet << "] " << A->info.namaAtlet
-                     << " | Cabang: " << A->info.cabangOlahraga
-                     << " | Poin: " << T->info.hasil[i].poinDidapat << endl;
-            }
+            cout << "Belum ada atlet yang mendaftar pada turnamen ini.\n";
         }
+        HasilTurnamen *hasil = T->info.hasil;
+        int i = 0;
+        while (hasil != nullptr && i < jumlah && i < T->info.kuota && hasil[i].atlet != nullptr) {
+            adrAtlet A = hasil[i].atlet;
+            cout << "Peringkat: " << i + 1
+                 << " | [" << A->info.idAtlet << "] " << A->info.namaAtlet
+                 << " | Cabang: " << A->info.cabangOlahraga
+                 << " | Poin: " << hasil[i].poinDidapat << '\n';
+            i++;
+        }
+    }
+}
+
+// I.S. BST terurut menurut compareBST. Peringkat adalah nomor berikutnya.
+// F.S. Atlet dicetak dari peringkat tertinggi. Nomor bertambah satu untuk
+//      setiap atlet yang dicetak. Isi dan struktur BST tetap.
+void cetakPeringkat(BinTree root, int &peringkat) {
+    if (root != nullptr) {
+        cetakPeringkat(root->right, peringkat);
+
+        cout << peringkat << ". " << root->info.idAtlet
+             << " | " << root->info.namaAtlet
+             << " | " << root->info.totalPoin << " poin\n";
+        peringkat++;
+
+        cetakPeringkat(root->left, peringkat);
     }
 }
 
@@ -669,57 +662,24 @@ void showKlasemen(BinTree rootBST) {
     cout << "\n--- KLASEMEN POIN ATLET ---\n";
     if (rootBST == nullptr) {
         cout << "Belum ada data atlet.\n";
-        return;
-    }
+    } else {
+        int peringkat = 1;
+        cetakPeringkat(rootBST, peringkat);
 
-    int peringkat = 1;
-    adrBST batas = rootBST;
-    while (batas->right != nullptr) {
-        batas = batas->right;
-    }
-
-    while (batas != nullptr) {
-        adrBST terakhir = nullptr;
-        poinBawah = nullptr;
-
-        while (terakhir != batas) {
-            adrBST P = rootBST;
-            calon = nullptr;
-
-            while (P != nullptr) {
-                if (P->info.totalPoin < batas->info.totalPoin ||
-                    (terakhir != nullptr && compareBST(P->info, terakhir->info) <= 0)) {
-                    if (terakhir == nullptr) {
-                        poinBawah = P;
-                    }
-                    P = P->right;
-                } else {
-                    calon = P;
-                    P = P->left;
-                }
-            }
-
-            cout << peringkat++ << ". " << calon->info.idAtlet
-                 << " | " << calon->info.namaAtlet
-                 << " | " << calon->info.totalPoin << " poin\n";
-
-            terakhir = calon;
+        char detail = 'n';
+        cout << "\nTampilkan laporan teknis (y/n)? ";
+        cin >> detail;
+        if (detail == 'y' || detail == 'Y') {
+            cout << "\nPre-order  : ";
+            preOrderBST(rootBST);
+            cout << "\nIn-order   : ";
+            inOrderBST(rootBST);
+            cout << "\nPost-order : ";
+            postOrderBST(rootBST);
+            cout << endl;
         }
-        batas = poinBawah;
-    }
-
-    char detail = 'n';
-    cout << "\nTampilkan laporan teknis (y/n)? ";
-    cin >> detail;
-
-    if (detail == 'y' || detail == 'Y') {
-        cout << "\nPre-order  : "; preOrderBST(rootBST);
-        cout << "\nIn-order   : "; inOrderBST(rootBST);
-        cout << "\nPost-order : "; postOrderBST(rootBST);
-        cout << endl;
     }
 }
-
 // I.S. Judul aplikasi tersedia.
 // F.S. Judul, pilihan menu dan permintaan masukan ditampilkan.
 void tampilkanMenu(string judul) {
@@ -748,24 +708,16 @@ void tampilkanMenu(string judul) {
 // F.S. Jika semuanya kosong, tiga atlet dengan total poin nol dimasukkan
 //      ke list atlet dan BST, serta tiga turnamen ke list turnamen.
 //      List relasi tetap kosong. Jika sudah ada data, tidak ada perubahan.
-void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen,
-                   List_Relasi &L_Relasi, BinTree &rootBST) {
-    if (L_Atlet.first == nullptr && L_Turnamen.first == nullptr &&
-        L_Relasi.first == nullptr && rootBST == nullptr) {
-        Infotype_Atlet a1 = {"A01", "Budi Santoso", "Futsal", 20, 0};
-        Infotype_Atlet a2 = {"A02", "Siti Rahma", "Badminton", 19, 0};
-        Infotype_Atlet a3 = {"A03", "Rizky Pratama", "Basket", 21, 0};
+void initDataDummy(List_Atlet &L_Atlet, List_Turnamen &L_Turnamen, List_Relasi &L_Relasi, BinTree &rootBST) {
+    if (L_Atlet.first == nullptr && L_Turnamen.first == nullptr && L_Relasi.first == nullptr && rootBST == nullptr) {
+        tambahAtlet(L_Atlet, rootBST, {"A01", "Budi Santoso", "Futsal", 20, 4});
+        tambahAtlet(L_Atlet, rootBST, {"B01", "Siti Rahma", "Badminton", 19, 7});
+        tambahAtlet(L_Atlet, rootBST, {"C01", "Rizky Pratama", "Basket", 21, 11});
+        tambahAtlet(L_Atlet, rootBST, {"D01", "Asep Sudirman", "Voli", 17, 11});
 
-        tambahAtlet(L_Atlet, rootBST, a1);
-        tambahAtlet(L_Atlet, rootBST, a2);
-        tambahAtlet(L_Atlet, rootBST, a3);
-
-        Infotype_Turnamen t1 = {"T01", "Piala Rektor Cup", "Kampus", 4, nullptr};
-        Infotype_Turnamen t2 = {"T02", "Bandung Open", "Regional", 2, nullptr};
-        Infotype_Turnamen t3 = {"T03", "PON Nasional", "Nasional", 5, nullptr};
-
-        tambahTurnamen(L_Turnamen, t1);
-        tambahTurnamen(L_Turnamen, t2);
-        tambahTurnamen(L_Turnamen, t3);
+        tambahTurnamen(L_Turnamen, {"T01", "Piala Rektor Cup", "Kampus", 4, nullptr});
+        tambahTurnamen(L_Turnamen, {"T02", "Bandung Open", "Regional", 2, nullptr});
+        tambahTurnamen(L_Turnamen, {"T03", "PON Nasional", "Nasional", 5, nullptr});
+        tambahTurnamen(L_Turnamen, {"T04", "World Cup", "Internasional", 9, nullptr});
     }
 }

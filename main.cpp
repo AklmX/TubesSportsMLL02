@@ -1,4 +1,5 @@
 #include "TubesSportsClub.h"
+#include <iostream>
 
 int main() {
     List_Atlet L_Atlet;
@@ -10,22 +11,20 @@ int main() {
     createListTurnamen(L_Turnamen);
     createListRelasi(L_Relasi);
     createTree(rootBST);
-
-    createListAtlet(L_Atlet);
-    createListTurnamen(L_Turnamen);
-    createListRelasi(L_Relasi);
-    createTree(rootBST);
-
     initDataDummy(L_Atlet, L_Turnamen, L_Relasi, rootBST);
 
     int pilihan = -1;
     while (pilihan != 0) {
-        tampilkanMenu();
+        tampilkanMenu("SPORTS CLUB AND TOURNAMENT MANAGEMENT SYSTEM");
+        pilihan = 0;
         cin >> pilihan;
 
         if (pilihan == 1) {
             Infotype_Atlet dataAtlet;
-            cout << "\n--- Tambah Data Atlet Baru (Insert First) ---\n";
+            dataAtlet.umur = 0;
+            dataAtlet.totalPoin = 0;
+
+            cout << "\n--- Tambah Data Atlet Baru ---\n";
             cout << "ID Atlet        : ";
             cin >> dataAtlet.idAtlet;
             cout << "Nama Atlet      : ";
@@ -35,15 +34,20 @@ int main() {
             cout << "Umur            : ";
             cin >> dataAtlet.umur;
 
-            if (tambahAtlet(L_Atlet, rootBST, dataAtlet)) {
-                cout << "Berhasil menambahkan atlet '" << dataAtlet.namaAtlet << "' di awal list." << endl;
+            if (dataAtlet.umur <= 0) {
+                cout << "Umur harus lebih dari nol." << endl;
+            } else if (tambahAtlet(L_Atlet, rootBST, dataAtlet)) {
+                cout << "Atlet berhasil ditambahkan." << endl;
             } else {
-                cout << "Gagal: ID Atlet '" << dataAtlet.idAtlet << "' sudah terdaftar." << endl;
+                cout << "ID atlet sudah terdaftar." << endl;
             }
 
         } else if (pilihan == 2) {
             Infotype_Turnamen dataTurnamen;
-            cout << "\n--- Tambah Data Turnamen Baru (Insert Last) ---\n";
+            dataTurnamen.kuota = 0;
+            dataTurnamen.hasil = nullptr;
+
+            cout << "\n--- Tambah Data Turnamen Baru ---\n";
             cout << "ID Turnamen   : ";
             cin >> dataTurnamen.idTurnamen;
             cout << "Nama Turnamen : ";
@@ -53,36 +57,40 @@ int main() {
             cout << "Kuota Peserta : ";
             cin >> dataTurnamen.kuota;
 
-            if (tambahTurnamen(L_Turnamen, dataTurnamen)) {
-                cout << "Berhasil menambahkan turnamen '" << dataTurnamen.namaTurnamen << "' di akhir list." << endl;
+            if (dataTurnamen.kuota <= 0) {
+                cout << "Kuota harus lebih dari nol." << endl;
+            } else if (tambahTurnamen(L_Turnamen, dataTurnamen)) {
+                cout << "Turnamen berhasil ditambahkan." << endl;
             } else {
-                cout << "Gagal: ID Turnamen '" << dataTurnamen.idTurnamen << "' sudah terdaftar." << endl;
+                cout << "ID turnamen sudah terdaftar." << endl;
             }
 
         } else if (pilihan == 3) {
             string idAtlet, idTurnamen;
-            Infotype_Relasi infoRel;
-            cout << "\n--- Daftarkan Atlet ke Turnamen (Insert Last Relasi) ---\n";
-            cout << "ID Atlet       : ";
-            cin >> idAtlet;
-            cout << "ID Turnamen    : ";
-            cin >> idTurnamen;
-            cout << "Peringkat      : ";
-            cin >> infoRel.peringkat;
-            cout << "Poin Didapat   : ";
-            cin >> infoRel.poinDidapat;
+            int poinDidapat = -1;
 
-            int hasil = tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST, idAtlet, idTurnamen, infoRel);
+            cout << "\n--- Daftarkan Atlet ke Turnamen ---\n";
+            cout << "ID Atlet     : ";
+            cin >> idAtlet;
+            cout << "ID Turnamen  : ";
+            cin >> idTurnamen;
+            cout << "Poin Didapat : ";
+            cin >> poinDidapat;
+
+            int hasil = tambahRelasi(L_Atlet, L_Turnamen, L_Relasi, rootBST,
+                                     idAtlet, idTurnamen, poinDidapat);
             if (hasil == 1) {
-                cout << "Berhasil mendaftarkan atlet ke turnamen dan memperbarui poin di BST." << endl;
+                cout << "Pendaftaran berhasil. Poin dan peringkat diperbarui." << endl;
             } else if (hasil == -1) {
-                cout << "Gagal: ID Atlet tidak ditemukan." << endl;
+                cout << "ID atlet tidak ditemukan." << endl;
             } else if (hasil == -2) {
-                cout << "Gagal: ID Turnamen tidak ditemukan." << endl;
+                cout << "ID turnamen tidak ditemukan." << endl;
             } else if (hasil == -3) {
-                cout << "Gagal: Atlet sudah terdaftar pada turnamen tersebut." << endl;
+                cout << "Atlet sudah terdaftar di turnamen ini." << endl;
             } else if (hasil == -4) {
-                cout << "Gagal: Kuota peserta turnamen sudah penuh." << endl;
+                cout << "Kuota peserta sudah penuh." << endl;
+            } else if (hasil == -5) {
+                cout << "Poin tidak boleh negatif atau melebihi batas total poin." << endl;
             }
 
         } else if (pilihan == 4) {
@@ -108,49 +116,48 @@ int main() {
 
         } else if (pilihan == 9) {
             string idAtlet, idTurnamen;
-            cout << "\n--- Hapus Relasi Tertentu ---\n";
+            cout << "\n--- Batalkan Keikutsertaan Atlet ---\n";
             cout << "ID Atlet    : ";
             cin >> idAtlet;
             cout << "ID Turnamen : ";
             cin >> idTurnamen;
 
             if (deleteRelasi(L_Relasi, rootBST, idAtlet, idTurnamen)) {
-                cout << "Berhasil menghapus relasi dan memperbarui poin atlet." << endl;
+                cout << "Pendaftaran dibatalkan. Poin dan peringkat diperbarui." << endl;
             } else {
-                cout << "Gagal: Relasi antara atlet dan turnamen tersebut tidak ditemukan." << endl;
+                cout << "Pendaftaran atlet pada turnamen ini tidak ditemukan." << endl;
             }
 
         } else if (pilihan == 10) {
             string idAtlet;
-            cout << "\n--- Hapus Data Atlet ---\n";
-            cout << "Masukan ID Atlet: ";
+            cout << "\nMasukkan ID atlet yang akan dihapus: ";
             cin >> idAtlet;
 
-            if (deleteAtletByID(L_Atlet, L_Relasi, rootBST, idAtlet)) {
-                cout << "Berhasil menghapus data atlet beserta seluruh relasi dan node BST." << endl;
+            if (deleteAtlet(L_Atlet, L_Relasi, rootBST, idAtlet)) {
+                cout << "Atlet dan seluruh pendaftarannya berhasil dihapus." << endl;
             } else {
-                cout << "Gagal: ID Atlet tidak ditemukan." << endl;
+                cout << "ID atlet tidak ditemukan." << endl;
             }
 
         } else if (pilihan == 11) {
             string idTurnamen;
-            cout << "\n--- Hapus Data Turnamen ---\n";
-            cout << "Masukan ID Turnamen: ";
+            cout << "\nMasukkan ID turnamen yang akan dihapus: ";
             cin >> idTurnamen;
 
-            if (deleteTurnamenByID(L_Turnamen, L_Relasi, rootBST, idTurnamen)) {
-                cout << "Berhasil menghapus data turnamen dan menyinkronkan poin atlet terkait." << endl;
+            if (deleteTurnamen(L_Turnamen, L_Relasi, rootBST, idTurnamen)) {
+                cout << "Turnamen berhasil dihapus. Poin peserta diperbarui." << endl;
             } else {
-                cout << "Gagal: ID Turnamen tidak ditemukan." << endl;
+                cout << "ID turnamen tidak ditemukan." << endl;
             }
 
         } else if (pilihan == 12) {
-             showKlasemen(rootBST);
+            showKlasemen(rootBST);
 
         } else if (pilihan == 13) {
-            int cariPoin;
+            int cariPoin = 0;
             string cariID;
-            cout << "\n--- Pencarian Cepat Atlet pada BST ---\n";
+
+            cout << "\n--- Cari Atlet Berdasarkan Total Poin dan ID ---\n";
             cout << "Masukkan Total Poin Atlet : ";
             cin >> cariPoin;
             cout << "Masukkan ID Atlet         : ";
@@ -158,11 +165,11 @@ int main() {
 
             adrBST hasil = findNodeBST(rootBST, cariPoin, cariID);
             if (hasil != nullptr) {
-                cout << "Node ditemukan di BST -> ID: " << hasil->info.idAtlet
+                cout << "ID: " << hasil->info.idAtlet
                      << " | Nama: " << hasil->info.namaAtlet
                      << " | Total Poin: " << hasil->info.totalPoin << endl;
             } else {
-                cout << "Node dengan kombinasi poin dan ID tersebut tidak ditemukan di BST." << endl;
+                cout << "Atlet dengan total poin dan ID tersebut tidak ditemukan." << endl;
             }
 
         } else if (pilihan == 0) {
@@ -171,6 +178,14 @@ int main() {
         } else {
             cout << "\nPilihan menu tidak valid. Silakan pilih angka 0 sampai 13." << endl;
         }
+    }
+
+    while (L_Turnamen.first != nullptr) {
+        deleteTurnamen(L_Turnamen, L_Relasi, rootBST, L_Turnamen.first->info.idTurnamen);
+    }
+
+    while (L_Atlet.first != nullptr) {
+        deleteAtlet(L_Atlet, L_Relasi, rootBST, L_Atlet.first->info.idAtlet);
     }
 
     return 0;
